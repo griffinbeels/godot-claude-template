@@ -153,3 +153,13 @@ After implementation, all of the following must pass in the template itself:
 - No `docs/ARCHITECTURE.md` / `docs/MAP.md` — doctrine says create them once
   a core loop exists.
 - No bootstrap shell script; no GitHub template repo.
+
+## Amendments (post-review)
+
+**2026-07-01**
+
+1. Task 1 also committed the template baseline (plan-level fix).
+2. `.superpowers/` added to `.gitignore` (execution scratch).
+3. FIRST RUN hardened per final review: template-maintenance exception,
+   stale-scratch cleanup in the fresh-git step, confirm-don't-assume
+   else-branch.

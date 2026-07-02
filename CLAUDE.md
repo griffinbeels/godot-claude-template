@@ -3,8 +3,13 @@
 ## FIRST RUN — bootstrap a new game (delete this section when done)
 
 **Trigger:** `config/name` in `project.godot` is still `NEW-GAME`, **or** this
-folder has no `.git`. If neither is true, this section should already have been
-deleted — delete it now and carry on.
+folder has no `.git`. Exception — template maintenance: if the user is
+improving the boilerplate template itself rather than starting a game (they'll
+say so, or the folder is still named like the template), skip this section
+entirely and do NOT touch `.git`. If neither trigger marker is true but this
+section still exists, do not assume bootstrap already ran — check `git log`
+for template commits (spec/plan/baseline subjects) and ask the user whether
+this is a fresh copy before deleting this section.
 
 This folder was just copied from the Godot boilerplate template. Run this
 bootstrap as a preamble to the user's first request — then continue straight
@@ -19,6 +24,9 @@ session.
 3. **Fill "About this game"** (next section) with the pitch.
 4. **Fresh git:** if a `.git` folder was copied along from the template, delete
    it — template history must not leak into the game. Then `git init -b main`.
+   Also delete stale template scratch if present: `.superpowers/`,
+   `test_results.xml`, `.godot_mcp_instance.json` (`.godot/` may stay — it's a
+   rebuildable import cache).
 5. **Verify the pipeline:** `mcp__godot__godot_import` (clean import),
    `mcp__godot__godot_run_tests` (`---- All tests passed! ----` banner),
    `mcp__godot__godot_check` (boots). If anything fails, STOP and report — a

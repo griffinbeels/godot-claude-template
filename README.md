@@ -9,9 +9,10 @@ design doctrine baked into `CLAUDE.md`, and a boot-verified skeleton.
 1. **Copy this folder** to a new location and rename it after your game.
 2. **Open Claude Code** in the copy.
 3. **Describe your game** ("let's build a game where…"). Claude notices the
-   template markers (project still named `NEW-GAME`), bootstraps — names the
-   project, fresh `git init`, verifies import + tests + boot — and then goes
-   straight into designing your idea.
+   template markers (project still named `NEW-GAME`, or the FIRST RUN section
+   still present in CLAUDE.md), bootstraps — names the project, fresh
+   `git init`, verifies import + tests + boot — and then goes straight into
+   designing your idea.
 
 ## What's inside
 
