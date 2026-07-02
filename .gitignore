@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Parallel-feature worktrees (each is an isolated checkout; never tracked).
+# start-feature creates them under .claude/worktrees/; .worktrees/ covers any
+# manual `git worktree add` fallback.
+.claude/worktrees/
+.worktrees/
+
+# GUT test run artifact
+/test_results.xml
+
+# godot-mcp per-instance runtime discovery file (never commit)
+.godot_mcp_instance.json
