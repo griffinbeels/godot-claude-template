@@ -13,3 +13,6 @@
 
 # godot-mcp per-instance runtime discovery file (never commit)
 .godot_mcp_instance.json
+
+# Superpowers execution scratch (SDD ledger, briefs, review packages)
+.superpowers/
