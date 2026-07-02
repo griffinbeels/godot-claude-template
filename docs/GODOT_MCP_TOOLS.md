@@ -4,7 +4,7 @@
 The MCP tools **auto-target the current worktree** via `CLAUDE_PROJECT_DIR` (pass **no**
 `projectPath`), work on `main` or any worktree, and return structured/visual results. A
 non-blocking hook nudges you if you shell out to Godot anyway. Shell out only when no MCP tool
-covers the case. (Architecture + how it works: `docs/ARCHITECTURE.md` → "Godot MCP (dev tooling)".)
+covers the case. (Once `docs/ARCHITECTURE.md` exists, its "Godot MCP (dev tooling)" section explains the architecture.)
 
 ---
 
@@ -30,10 +30,10 @@ covers the case. (Architecture + how it works: `docs/ARCHITECTURE.md` → "Godot
 
 ---
 
-## Tool catalog (curated for this 2D platformer)
+## Tool catalog (curated for 2D games)
 
 > The server exposes ~158 tools; the 3D family (CSG, gridmap, nav-3d, light-3d, sky, GI…) exists but
-> is irrelevant here. Below is the set that matters for a 2D action-platformer. Call with **no
+> is rarely needed for 2D work. Below is the set that matters for a typical 2D game. Call with **no
 > `projectPath`** unless you deliberately want another checkout.
 
 ### Dev loop — headless, no window needed
