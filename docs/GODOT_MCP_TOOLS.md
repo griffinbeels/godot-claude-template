@@ -5,6 +5,8 @@ The MCP tools **auto-target the current worktree** via `CLAUDE_PROJECT_DIR` (pas
 `projectPath`), work on `main` or any worktree, and return structured/visual results. A
 non-blocking hook nudges you if you shell out to Godot anyway. Shell out only when no MCP tool
 covers the case. (Once `docs/ARCHITECTURE.md` exists, its "Godot MCP (dev tooling)" section explains the architecture.)
+The server is [griffinbeels/godot-mcp](https://github.com/griffinbeels/godot-mcp);
+`addons/godot_mcp/` in this project is its in-game TCP half.
 
 ---
 

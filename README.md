@@ -44,9 +44,10 @@ is the wrong tool — forks are for contributing template improvements back.
 - [Claude Code](https://claude.com/claude-code)
 - **Godot 4.7** — `CLAUDE.md` carries the binary path used as a shell
   fallback; adjust it if yours differs.
-- **The godot MCP server** wired into Claude Code (the `mcp__godot__*`
-  tools). The in-game half ships in `addons/godot_mcp/`; without the server,
-  Claude falls back to shelling out to the Godot binary.
+- **The godot MCP server** — [griffinbeels/godot-mcp](https://github.com/griffinbeels/godot-mcp),
+  the fork this template is built against — wired into Claude Code (the
+  `mcp__godot__*` tools). The in-game half ships in `addons/godot_mcp/`;
+  without the server, Claude falls back to shelling out to the Godot binary.
 
 ## What's inside
 
