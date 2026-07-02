@@ -1,18 +1,52 @@
-# Godot Boilerplate — copy-and-go template for Claude Code
+# godot-claude-template
 
 A Godot 4.7 (GDScript, GL Compatibility) template pre-wired for rapid
 prototyping with Claude Code: GUT tests, the godot-mcp live-debugging bridge,
 design doctrine baked into `CLAUDE.md`, and a boot-verified skeleton.
 
-## Start a new game (three steps)
+**The template bootstraps itself — there is no setup script.** The first time
+you open Claude Code in a fresh copy and describe your game, Claude notices
+the template markers (project still named `NEW-GAME`, or the FIRST RUN section
+still present in `CLAUDE.md`), names the project, replaces the template's git
+history with a fresh one, verifies import + tests + boot, and goes straight
+into designing your idea.
 
-1. **Copy this folder** to a new location and rename it after your game.
-2. **Open Claude Code** in the copy.
-3. **Describe your game** ("let's build a game where…"). Claude notices the
-   template markers (project still named `NEW-GAME`, or the FIRST RUN section
-   still present in CLAUDE.md), bootstraps — names the project, fresh
-   `git init`, verifies import + tests + boot — and then goes straight into
-   designing your idea.
+## Fastest path to prototyping
+
+Clone into a folder named after your game, open Claude Code, describe the
+game. That's the whole ritual:
+
+```bash
+git clone https://github.com/griffinbeels/godot-claude-template.git my-game
+cd my-game
+claude
+```
+
+> Let's build a game where you play a lighthouse keeper who…
+
+Claude runs the bootstrap (rename, fresh git, pipeline verification) as a
+preamble to that first request, then starts the design conversation. Nothing
+to remember, no checklist to follow.
+
+**Don't fork.** A fork permanently ties your game's repo to the template and
+is the wrong tool — forks are for contributing template improvements back.
+
+### Other ways in
+
+| Path | When to use it | Notes |
+|---|---|---|
+| `git clone … my-game` (above) | Default — fastest | Bootstrap wipes the template history and re-inits; your game starts as a clean local repo. Publish later with `gh repo create` if you want a remote. |
+| GitHub **Use this template** | You want the game on GitHub from minute one | Creates your own repo with clean history; clone it and open Claude. Bootstrap keeps your history and remote — it only wipes *template* history. |
+| Download ZIP / copy a local checkout | No network, or you keep a local copy of the template | Same bootstrap; it git-inits from scratch. |
+
+## Prerequisites
+
+- [Claude Code](https://claude.com/claude-code)
+- **Godot 4.7** — `CLAUDE.md` carries the binary path used as a shell
+  fallback; adjust it if yours differs.
+- **The godot MCP server** wired into Claude Code (the `mcp__godot__*`
+  tools). The in-game half ships in `addons/godot_mcp/`; without the server,
+  Claude falls back to shelling out to the Godot binary.
 
 ## What's inside
 
@@ -27,6 +61,6 @@ design doctrine baked into `CLAUDE.md`, and a boot-verified skeleton.
 
 ## Maintaining the template itself
 
-This folder is its own git repo. Improve the template here, commit, and future
-copies inherit it. (Copies delete `.git` and re-init fresh at bootstrap, so
-template history never leaks into a game.)
+Clone this repo (keep the template folder name), tell Claude you're improving
+the template — the FIRST RUN section has a maintenance exception and stays
+put — then commit and push. Every future game inherits the improvement.

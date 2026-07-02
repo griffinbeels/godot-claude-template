@@ -22,11 +22,16 @@ session.
    `mcp__godot__modify_project_settings`), and retitle this file's H1 to
    `# <Name> — Project Instructions`.
 3. **Fill "About this game"** (next section) with the pitch.
-4. **Fresh git:** if a `.git` folder was copied along from the template, delete
-   it — template history must not leak into the game. Then `git init -b main`.
-   Also delete stale template scratch if present: `.superpowers/`,
-   `test_results.xml`, `.godot_mcp_instance.json` (`.godot/` may stay — it's a
-   rebuildable import cache).
+4. **Fresh git:** check `git log`. If the history contains template commits
+   (spec/plan/baseline subjects), delete `.git` — template history must not
+   leak into the game — then `git init -b main`. If there is no `.git` at all
+   (ZIP download / plain copy), just `git init -b main`. If the history is
+   already the game's own (e.g. the repo was created via GitHub's "Use this
+   template" button — clean history, possibly a remote pointing at the user's
+   own repo), keep `.git` and the remote untouched. In every case, delete
+   stale template scratch if present: `.superpowers/`, `test_results.xml`,
+   `.godot_mcp_instance.json` (`.godot/` may stay — it's a rebuildable import
+   cache).
 5. **Verify the pipeline:** `mcp__godot__godot_import` (clean import),
    `mcp__godot__godot_run_tests` (`---- All tests passed! ----` banner),
    `mcp__godot__godot_check` (boots). If anything fails, STOP and report — a
