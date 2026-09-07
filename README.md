@@ -1,67 +1,37 @@
-# godot-claude-template
+# Godot game starter
 
-A Godot 4.7 (GDScript, GL Compatibility) template pre-wired for rapid
-prototyping with Claude Code: GUT tests, the godot-mcp live-debugging bridge,
-design doctrine baked into `CLAUDE.md`, and a boot-verified skeleton.
+Godot 4.7, GDScript, GL Compatibility, GUT 9.7 and Godot AI 3.2.5, ready for
+Claude Code and Codex through the shared harness.
 
-**The template bootstraps itself — there is no setup script.** The first time
-you open Claude Code in a fresh copy and describe your game, Claude notices
-the template markers (project still named `NEW-GAME`, or the FIRST RUN section
-still present in `CLAUDE.md`), names the project, replaces the template's git
-history with a fresh one, verifies import + tests + boot, and goes straight
-into designing your idea.
+Create a game using the current harness so its machine paths, reader config,
+skills and tooling are generated locally:
 
-## Fastest path to prototyping
-
-Clone into a folder named after your game, open Claude Code, describe the
-game. That's the whole ritual:
-
-```bash
-git clone https://github.com/griffinbeels/godot-claude-template.git my-game
-cd my-game
-claude
+```text
+python <harness>/tools/new_project.py <folder> --name "<Name>" --kind godot --setup
 ```
 
-> Let's build a game where you play a lighthouse keeper who…
+The scaffolder copies game content without template Git history or caches,
+installs the pinned Godot AI runtime, and configures both readers. Open that
+checkout in Godot. Each parallel worktree needs its own editor; all agent calls
+include the exact `projectPath`. The shared adapter prevents another worker's
+active editor from receiving a call.
 
-Claude runs the bootstrap (rename, fresh git, pipeline verification) as a
-preamble to that first request, then starts the design conversation. Nothing
-to remember, no checklist to follow.
+A raw clone also needs `python <harness>/tools/godot.py setup --project <checkout>`
+before MCP use. Use `--migrate` when adopting a project with the retired Node
+Godot MCP bridge. See the harness's `instructions/godot.md` for machine setup.
 
-**Don't fork.** A fork permanently ties your game's repo to the template and
-is the wrong tool — forks are for contributing template improvements back.
-
-### Other ways in
-
-| Path | When to use it | Notes |
-|---|---|---|
-| `git clone … my-game` (above) | Default — fastest | Bootstrap wipes the template history and re-inits; your game starts as a clean local repo. Publish later with `gh repo create` if you want a remote. |
-| GitHub **Use this template** | You want the game on GitHub from minute one | Creates your own repo with clean history; clone it and open Claude. Bootstrap keeps your history and remote — it only wipes *template* history. |
-| Download ZIP / copy a local checkout | No network, or you keep a local copy of the template | Same bootstrap; it git-inits from scratch. |
-
-## Prerequisites
-
-- [Claude Code](https://claude.com/claude-code)
-- **Godot 4.7** — `CLAUDE.md` carries the binary path used as a shell
-  fallback; adjust it if yours differs.
-- **The godot MCP server** — [griffinbeels/godot-mcp](https://github.com/griffinbeels/godot-mcp),
-  the fork this template is built against — wired into Claude Code (the
-  `mcp__godot__*` tools). The in-game half ships in `addons/godot_mcp/`;
-  without the server, Claude falls back to shelling out to the Godot binary.
-
-## What's inside
-
-| Piece | What it gives you |
+| Content | Purpose |
 |---|---|
-| `CLAUDE.md` | First-run bootstrap contract + the design doctrine Claude follows |
-| `addons/gut/` | GUT 9.7 test framework (suite in `tests/`, config in `.gutconfig.json`) |
-| `addons/godot_mcp/` | Live game inspection/driving bridge for Claude (MCP autoload) |
-| `main.tscn` / `main.gd` | Minimal boot scene proving a fresh copy runs |
-| `common.gd` | `Common` shared-vocabulary stub (append-only group registry) |
-| `docs/GODOT_MCP_TOOLS.md` | Claude's field guide to the Godot MCP tools |
+| `addons/godot_ai/` | Pinned upstream editor/runtime plugin, with its license |
+| `addons/gut/`, `tests/` | GUT behavior sanity checks |
+| `CLAUDE.md`, `AGENTS.md` | Shared defaults and initial game bootstrap |
+| `docs/GODOT_MCP_TOOLS.md` | Targeting, daily operations and verification |
 
-## Maintaining the template itself
+Run `python <harness>/tools/godot.py check --project <checkout>` for import/boot,
+then `test --project <checkout>` for GUT. Visual changes still need a rendered
+check; the designer judges game feel.
 
-Clone this repo (keep the template folder name), tell Claude you're improving
-the template — the FIRST RUN section has a maintenance exception and stays
-put — then commit and push. Every future game inherits the improvement.
+When maintaining this template, skip CLAUDE.md's FIRST RUN game customization.
+Update engine/addon pins through the shared harness and verify a fresh copy.
+
+Upstream: [Godot AI v3.2.5](https://github.com/hi-godot/godot-ai/releases/tag/v3.2.5).

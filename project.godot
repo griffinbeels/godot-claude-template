@@ -17,8 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-McpInteractionServer="*res://addons/godot_mcp/mcp_interaction_server.gd"
 
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 [display]
 
 window/stretch/mode="canvas_items"
@@ -26,7 +26,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+enabled=PackedStringArray("res://addons/gut/plugin.cfg", "res://addons/godot_ai/plugin.cfg")
 
 [physics]
 
