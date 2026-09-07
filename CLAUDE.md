@@ -18,23 +18,17 @@ session.
 
 1. **Get the game's name and a one-paragraph pitch** from the user's first
    message. If either is missing, ask ONE question covering both — not two.
-2. **Set the name:** `application/config/name` in `project.godot` (via
-   `mcp__godot__modify_project_settings`), and retitle this file's H1 to
+2. **Set the name:** `application/config/name` in `project.godot` (using
+   Godot AI project settings tools with the current `projectPath`), and retitle this file's H1 to
    `# <Name> — Project Instructions`.
 3. **Fill "About this game"** (next section) with the pitch.
-4. **Fresh git:** check `git log`. If the history contains template commits
-   (spec/plan/baseline subjects), delete `.git` — template history must not
-   leak into the game — then `git init -b main`. If there is no `.git` at all
-   (ZIP download / plain copy), just `git init -b main`. If the history is
-   already the game's own (e.g. the repo was created via GitHub's "Use this
-   template" button — clean history, possibly a remote pointing at the user's
-   own repo), keep `.git` and the remote untouched. In every case, delete
-   stale template scratch if present: `.superpowers/`, `test_results.xml`,
-   `.godot_mcp_instance.json` (`.godot/` may stay — it's a rebuildable import
-   cache).
-5. **Verify the pipeline:** `mcp__godot__godot_import` (clean import),
-   `mcp__godot__godot_run_tests` (`---- All tests passed! ----` banner),
-   `mcp__godot__godot_check` (boots). If anything fails, STOP and report — a
+4. **Fresh git:** the shared scaffolder excludes template history. If `.git`
+   is absent, use `git init -b main`. Preserve any existing repository and remote;
+   never delete Git history as an automatic bootstrap step. Remove only copied
+   test output if present.
+5. **Verify the pipeline:** `python <harness>/tools/godot.py import --project <checkout>` (clean import),
+   `python <harness>/tools/godot.py test --project <checkout>` (`---- All tests passed! ----` banner),
+   `python <harness>/tools/godot.py check --project <checkout>` (boots). If anything fails, STOP and report — a
    broken copy must surface at minute one, not at the first feature.
 6. **Delete this FIRST RUN section** from CLAUDE.md.
 7. **Initial commit** of the whole project.
@@ -45,12 +39,11 @@ _Filled in at first run — see FIRST RUN above._
 
 ---
 
-Godot 4.7 (GDScript, GL Compatibility) game, developed exclusively through
-Claude Code. The rules below are lessons already paid for in previous projects —
+Godot 4.7 (GDScript, GL Compatibility) game, developed through Claude Code and Codex. The rules below are lessons already paid for in previous projects —
 follow them from the first feature instead of rediscovering them.
 
-**The human does not write code.** Claude writes everything; the human playtests
-and tunes. Every design choice optimizes for (a) fast Claude iteration and (b) a
+**The human does not write code.** The coding agent writes the code; the human playtests
+and tunes. Every design choice optimizes for (a) fast agent iteration and (b) a
 rich inspector surface the human can dial in without touching GDScript.
 
 ## System independence — the first design priority
@@ -186,36 +179,23 @@ When the user states a Godot/GDScript style, design, or workflow preference,
 **record it in this file** (and in Claude memory) so future sessions follow it
 automatically. Don't wait to be asked twice.
 
-## Godot interaction — MCP-FIRST
+## Godot interaction — Godot AI
 
-**For ALL Godot interaction — import, tests, running the game, the editor, and
-live inspection/debugging — use the `mcp__godot__*` tools before writing any
-terminal command that invokes the Godot binary or reads/edits scenes/project
-files.** They auto-target the current worktree (pass no path) and return
-structured/visual results. Everyday map:
+Read `~/.claude/harness/instructions/godot.md` for shared setup and
+[`docs/GODOT_MCP_TOOLS.md`](docs/GODOT_MCP_TOOLS.md) for this project's tool map.
+Use the native `godot_ai` MCP tools for editor and runtime work. Every engine
+call requires the current checkout's absolute `projectPath`; the shared adapter
+resolves its editor session without an active-editor fallback. Parallel writers
+own separate worktrees and editors on the shared backend.
 
-- Compile-check → `godot_import`
-- Run tests → `godot_run_tests`
-- Import + boot smoke → `godot_check`
-- Run the game → `run_project` (then `game_screenshot` / `game_get_scene_tree`
-  / `game_get_node_info` to see and drive it)
-- Open the editor → `launch_editor`; introspect a game opened in the editor →
-  `game_attach`
+Use `editor_state`, `scene_get_hierarchy` and `node_get_properties` for editor
+state; `project_run`, `game_manage` and `editor_screenshot` for a running game.
+Import and GUT use the shared `python <harness>/tools/godot.py` CLI and do not
+require an editor. Godot AI's `test_run` is not the GUT runner.
 
-The full tool catalog, field principles (structured-state-before-screenshots;
-verify-don't-just-compile), gotchas, and debugging recipes live in
-[`docs/GODOT_MCP_TOOLS.md`](docs/GODOT_MCP_TOOLS.md); read it.
-
-The raw Godot commands below are the **fallback** (what the MCP tools run under
-the hood) for the rare case no tool covers:
-
-- Godot binary: `"C:\Users\griff\Desktop\gamedev\godot\Godot_v4.7-stable_win64.exe"`
-- Import: `"…Godot…exe" --headless --path <proj> --import`
-
-The `McpInteractionServer` autoload (`addons/godot_mcp/`) is the in-game TCP
-half of the MCP's `game_*` tools. It only runs in debug, windowed sessions; it
-writes a `.godot_mcp_instance.json` discovery file at the project root
-(gitignored).
+The pinned `addons/godot_ai` plugin and `_mcp_game_helper` autoload supply the
+editor/runtime integration. Update them with the shared setup tool, keeping the
+addon/backend release matched. Do not reinstall the retired Node MCP bridge.
 
 ## Testing — GUT
 
@@ -225,8 +205,8 @@ is a `GutTest` (`extends GutTest`, `test_*` methods, GUT asserts —
 `tests/`. TDD's RED step is "write a failing `GutTest`." Do NOT add
 `extends SceneTree` test scripts or any bespoke runner.
 
-- **Run tests — MCP-first: `mcp__godot__godot_run_tests`** (no args = whole
-  suite; `testFile` = one file; `unitName` = substring).
+- **Run tests: `python <harness>/tools/godot.py test --project <checkout>`** (omit
+  `--test-file` for the suite; use `--test-file res://tests/test_<name>.gd` to narrow).
 - *Fallback* (config in `.gutconfig.json`, what it runs under the hood):
   `"…Godot…exe" --headless -s res://addons/gut/gut_cmdln.gd`; one file:
   `… gut_cmdln.gd -gdir= -gtest=res://tests/test_<name>.gd` — the empty
@@ -272,12 +252,12 @@ is a `GutTest` (`extends GutTest`, `test_*` methods, GUT asserts —
   `assert_true(a.is_equal_approx(b), m)`).
   `assert_signal_emitted_with_parameters` takes no message arg.
 
-## Verify before committing — MCP-first
+## Verify before committing
 
-Compile-check with `mcp__godot__godot_import` (or `godot_check` for import +
-boot smoke). A `%` unique-name mistake only surfaces at runtime, so also
-`mcp__godot__run_project` and inspect the live tree, or `godot_check`. Then run
-the full suite with `mcp__godot__godot_run_tests`.
+Run `python <harness>/tools/godot.py check --project <checkout>` for import and
+a brief boot, then targeted GUT files through `test --test-file`. For visual
+changes, run that checkout through Godot AI and inspect its actual screenshot.
+Human playtesting remains the gate for feel.
 
 ## Parallel features (worktrees)
 
